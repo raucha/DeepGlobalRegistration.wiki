@@ -2,10 +2,7 @@ Welcome to the DeepGlobalRegistration wiki!
 
 # launch docker 
 ```
-$ Displaynumber=1
-$ Xephyr :$Displaynumber -extension MIT-SHM -extension XTEST &
-$ run --gpus all -it --net host -e DISPLAY=:$Displaynumber --env="QT_X11_NO_MITSHM=1" -v /tmp/.X11-unix/X$Displaynumber:/tmp/.X11-unix/X$Displaynumber:rw --ipc=host -v $HOME/.Xauthority:/root/.Xauthority --user $(id -u):$(id -g) --cap-drop=ALL  --security-opt=no-new-privileges -e LOCAL_USER_ID=`id -u $USER` -e LOCAL_GROUP_ID=`id -g $USER` -e LOCAL_GROUP_NAME=`id -gn $USER` --shm-size=2gb --rm -v $HOME/Documents:/Documents --volume="/etc/group:/etc/group:ro" --volume="/etc/passwd:/etc/passwd:ro" --volume="/etc/shadow:/etc/shadow:ro" --volume="/etc/sudoers.d:/etc/sudoers.d:ro" --security-opt=no-new-privileges my/deepo:ver3 bash
-```
+docker run --gpus all -it --net host -e DISPLAY=unix$DISPLAY --env="QT_X11_NO_MITSHM=1" --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" --ipc=host -v $HOME/.Xauthority:/root/.Xauthority --user $(id -u):$(id -g) --cap-drop=ALL  --security-opt=no-new-privileges -e LOCAL_USER_ID=`id -u $USER` -e LOCAL_GROUP_ID=`id -g $USER` -e LOCAL_GROUP_NAME=`id -gn $USER` --shm-size=2gb --rm -v $HOME/Documents:/Documents --volume="/etc/group:/etc/group:ro" --volume="/etc/passwd:/etc/passwd:ro" --volume="/etc/shadow:/etc/shadow:ro" --volume="/etc/sudoers.d:/etc/sudoers.d:ro" my/deepo:latest bash```
 
 # launch test script
 ```
