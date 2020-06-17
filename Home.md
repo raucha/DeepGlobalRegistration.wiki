@@ -8,4 +8,6 @@ docker run --gpus all -it --net host -e DISPLAY=unix$DISPLAY --env="QT_X11_NO_MI
 # launch test script
 ```
 python -m scripts.test_3dmatch --threed_match_dir ./threedmatch_test/ --weights ./outputs-copy/Experiment2/ThreeDMatchPairDataset03-v0.05/ResUNetBNF/SGD-lr1e-1-e100-b8i1-modelnout32/2020-06-15_12-55-00/checkpoint.pth
+
+python -m scripts.test_kitti --kitti_dir /Documents/ --weights ./outputs-copy/Experiment2/ThreeDMatchPairDataset03-v0.05/ResUNetBNF/SGD-lr1e-1-e100-b8i1-modelnout32/2020-06-15_12-55-00/checkpoint.pth
 ```
