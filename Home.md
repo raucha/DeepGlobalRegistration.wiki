@@ -11,7 +11,7 @@ docker run --gpus all -it --net host -e DISPLAY=unix$DISPLAY --env="QT_X11_NO_MI
 python -m scripts.test_3dmatch --threed_match_dir ./threedmatch_test/ --weights ./outputs-copy/Experiment2/ThreeDMatchPairDataset03-v0.05/ResUNetBNF/SGD-lr1e-1-e100-b8i1-modelnout32/2020-06-15_12-55-00/checkpoint.pth
 
 # train KITTI dataset
-export BATCH_SIZE=4; export KITTI_PATH=/Documents; FCGF_WEIGHTS=./KITTI-v0.3-ResUNetBN2C-conv1-5-nout32.pth ./scripts/train_kitti.sh
+export BATCH_SIZE=2; export KITTI_PATH=/Documents; FCGF_WEIGHTS=./KITTI-v0.3-ResUNetBN2C-conv1-5-nout32.pth ./scripts/train_kitti.sh
 
 # test KITTI dataset
 python -m scripts.test_kitti --kitti_dir /Documents/ --weights ./outputs-kitti/Experiment3/KITTINMPairDataset-v0.3/ResUNetBN2C/SGD-lr1e-2-e100-b2i1-modelnout32/2020-06-21_13-44-50/checkpoint.pth
